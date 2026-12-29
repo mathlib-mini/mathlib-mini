@@ -13,7 +13,9 @@ import Mathlib.Data.Set.Basic
 
 Relates `MathlibMini.Set` to Mathlib's `Set`.
 
-The two types are different types with the same representation.
+The two types are different types, each built from a membership predicate:
+`MathlibMini.Set α` is the predicate itself, and Mathlib's `Set α` is a
+structure with the predicate as its one field.
 This module proves that conversion in both directions is lossless,
 and that conversion preserves membership, the subset relation, and
 each operation `MathlibMini.Set` provides.
@@ -34,7 +36,7 @@ variable {α : Type u}
 Convert a `MathlibMini.Set` to a Mathlib `Set` with the same members.
 -/
 def toMathlib (set : MathlibMini.Set α) : _root_.Set α :=
-  (show _root_.Set α from fun element : α => element ∈ set)
+  _root_.Set.ofPred fun element => element ∈ set
 
 /--
 Convert a Mathlib `Set` to a `MathlibMini.Set` with the same members.

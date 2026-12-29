@@ -14,7 +14,7 @@
 # ============================================================
 
 name = "mathlib-mini"
-version = "0.2.0" # CUSTOM: Sets the latest mini release
+version = "0.3.0" # CUSTOM: Sets the latest mini release
 license = "Apache-2.0"
 
 # ============================================================
@@ -46,7 +46,7 @@ testDriver = "MathlibMiniTest"
 [[lean_lib]]
 name = "MathlibMini"
 roots = ["MathlibMini"]
-globs = ["MathlibMini", "MathlibMini.Set.*"]
+globs = ["MathlibMini", "MathlibMini.Relation.*", "MathlibMini.Set.*"]
 
 
 # ============================================================
@@ -56,5 +56,5 @@ globs = ["MathlibMini", "MathlibMini.Set.*"]
 
 [[lean_lib]]
 name = "MathlibMiniTest"
-roots = ["MathlibMiniTest.Set"]
-globs = ["MathlibMiniTest", "MathlibMiniTest.Set.*"]
+roots = ["MathlibMiniTest.Relation", "MathlibMiniTest.Set"]
+globs = ["MathlibMiniTest", "MathlibMiniTest.Relation.*", "MathlibMiniTest.Set.*"]

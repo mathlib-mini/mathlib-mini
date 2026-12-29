@@ -21,7 +21,7 @@ testDriver = "MathlibMiniCompat"
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.34.0"
+rev = "v4.37.1"
 
 # The MathlibMini package in the parent folder.
 [[require]]

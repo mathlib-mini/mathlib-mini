@@ -26,6 +26,9 @@ import MathlibMini
 The `compatibility/` package depends on both Mathlib and Mathlib Mini.
 It proves that converting between `MathlibMini.Set` and Mathlib's `Set`
 is lossless and preserves membership, subset, and each operation.
+It also proves that, for every relation, the closures in
+`MathlibMini.Relation` (`ReflTransGen`, `SymmGen`, and `EqvGen`) relate
+exactly the same pairs as Mathlib's.
 If a Mathlib change breaks one of those theorems, that package fails to
 build.
 

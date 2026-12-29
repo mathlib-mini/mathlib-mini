@@ -5,6 +5,7 @@ Authors: Denise M. Case
 -/
 module -- shake: keep-all
 
+import MathlibMiniTest.Relation
 import MathlibMiniTest.Set
 
 /-!

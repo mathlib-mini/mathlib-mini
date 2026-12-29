@@ -13,6 +13,52 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.3.0] - 2026-12-29
+
+### Added
+
+- `MathlibMini.Relation`: the closures `ReflTransGen`, `SymmGen`, and
+  `EqvGen`, with Mathlib's names, constructors, and arguments, and the
+  theorems that relate them (`MathlibMini.Relation.Basic`).
+  Adapted from `Mathlib/Logic/Relation.lean` v4.37.1, with its copyright,
+  author, and license notices.
+- Compatibility theorems proving that, for every relation, each closure
+  relates exactly the same pairs as Mathlib's (`MathlibMiniCompat.Relation`).
+
+### Changed
+
+- Updated Lean to v4.37.1 in the library, `compatibility/`, and `lint/`.
+- **Set-builder notation is scoped.** Importing `MathlibMini` no longer turns on
+  `{ x | p x }` and `{ x : α | p x }`; a file that uses the notation must open it.
+  This avoids a conflict with Mathlib's own notation in files that import both.
+  To migrate, add this line after the imports of each file that writes
+  the notation:
+
+  ```lean
+  open scoped MathlibMini
+  ```
+
+  A file that already has `open MathlibMini`, or is inside `namespace MathlibMini`,
+  needs no change. Without the line, Lean reports
+  `unexpected token '}'; expected '=>'`.
+  The sets themselves, their names, and the theorems about them are unchanged,
+  and `∈`, `⊆`, `∪`, and the other operators do not need the line.
+- Updated Mathlib to v4.37.1 in `compatibility/`, and Batteries to v4.37.0
+  in `lint/`.
+- Batteries stays at v4.37.0 with Lean v4.37.1. Batteries has no v4.37.1 tag,
+  and v4.37.0 builds and lints without warnings on Lean v4.37.1.
+- The lint driver imports `Batteries.Linter` in place of the deprecated
+  `Batteries.Tactic.Lint`, and no longer has a `module` header.
+  It now also checks theorem proofs and the bodies of
+  definitions that are not exposed, which the header hid from
+  the linters. The list of linters is unchanged. One of them,
+  `unusedHavesSuffices`, finds nothing at present, because Batteries has turned
+  its test off.
+- Mathlib's `Set` is now a structure, so `MathlibMiniCompat.toMathlib` is
+  written with `Set.ofPred`. The compatibility theorems are unchanged.
+
+---
+
 ## [0.2.0] - 2026-10-26
 
 ### Added
@@ -149,7 +195,7 @@ git push origin vX.Y.Z
 Create GitHub Release after pushing tag, for example with a command like this:
 
 ```shell
-gh release create v0.2.0 --verify-tag --title "0.2.0" --generate-notes
+gh release create v0.3.0 --verify-tag --title "0.3.0" --generate-notes
 ```
 
 ## Only As Needed (delete a tag)
@@ -161,7 +207,8 @@ git push origin :refs/tags/vX.Z.Y
 
 ## Links
 
-[Unreleased]: https://github.com/mathlib-mini/mathlib-mini/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/mathlib-mini/mathlib-mini/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/mathlib-mini/mathlib-mini/releases/tag/v0.3.0
 [0.2.0]: https://github.com/mathlib-mini/mathlib-mini/releases/tag/v0.2.0
 [0.1.1]: https://github.com/mathlib-mini/mathlib-mini/releases/tag/v0.1.1
 [0.1.0]: https://github.com/mathlib-mini/mathlib-mini/releases/tag/v0.1.0
