@@ -40,6 +40,7 @@ dev = []
 docs = [
     # REQ.DOCS.DEPS: Standard tools for generating project documentation.
     "zensical",             # WHY: Build the project documentation website.
+    "mkdocstrings[python]", # WHY: The shared zensical.toml turns this plugin on.
 ]
 
 # ============================================================
